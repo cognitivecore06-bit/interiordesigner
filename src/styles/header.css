@@ -1,0 +1,446 @@
+/* ============================================
+   PREMIUM INTERIOR DESIGN HEADER
+   Three States: Initial (Transparent), Hover (White), Scrolled (Compact)
+   NO GAP between header and hero section
+   ============================================ */
+
+/* Import Luxury Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap');
+
+/* ============================================
+   BASE HEADER STRUCTURE
+   ============================================ */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  opacity: 1;
+  transform: translateY(0);
+  transition: padding 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Header Background Layer - Controls transparency/solid background */
+.header-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: 
+    background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    backdrop-filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Container */
+.header-container {
+  position: relative;
+  max-width: 1600px;
+  margin:  auto;
+  padding: 0 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============================================
+   STATE 1: INITIAL LOAD (Transparent Overlay)
+   ============================================ */
+
+.header-initial {
+  padding: 8px 0 6px;
+}
+
+.header-initial .header-background {
+  background-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.header-initial .logo-image {
+  height: 38px;
+  opacity: 1;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.2));
+}
+
+.header-initial .logo-text {
+  font-size: 9px;
+  letter-spacing: 2.8px;
+  opacity: 1;
+  margin-top: 4px;
+  color: #d4b896;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.header-initial .header-nav {
+  margin-top: 8px;
+  gap: 28px;
+}
+
+.header-initial .nav-item {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #d4b896;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-initial .search-button {
+  color: #d4b896;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+}
+
+.header-initial .dropdown-icon {
+  color: #d4b896;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+}
+
+/* ============================================
+   STATE 2: HOVER (White Background Appears)
+   ============================================ */
+
+.header-hovered {
+  padding: 9px 0 7px;
+}
+
+.header-hovered .header-background {
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header-hovered .logo-image {
+  height: 40px;
+  filter: drop-shadow(0 2px 8px rgba(184, 147, 95, 0.15));
+}
+
+.header-hovered .logo-text {
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  color: #8a7558;
+  margin-top: 5px;
+  text-shadow: none;
+}
+
+.header-hovered .header-nav {
+  margin-top: 9px;
+  gap: 29px;
+}
+
+.header-hovered .nav-item {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: #2a2a2a;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+.header-hovered .search-button {
+  color: #2a2a2a;
+  filter: none;
+}
+
+.header-hovered .dropdown-icon {
+  color: #2a2a2a;
+  filter: none;
+}
+
+/* ============================================
+   STATE 3: SCROLLED (Compact White Background)
+   ============================================ */
+
+.header-scrolled {
+  padding: 8px 0 6px;
+}
+
+.header-scrolled .header-background {
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.header-scrolled .logo-image {
+  height: 35px;
+  filter: drop-shadow(0 2px 6px rgba(184, 147, 95, 0.12));
+}
+
+.header-scrolled .logo-text {
+  font-size: 8.5px;
+  letter-spacing: 2.5px;
+  color: #8a7558;
+  margin-top: 3px;
+  text-shadow: none;
+}
+
+.header-scrolled .header-nav {
+  margin-top: 7px;
+  gap: 24px;
+}
+
+.header-scrolled .nav-item {
+  font-size: 8.5px;
+  letter-spacing: 1.2px;
+  color: #2a2a2a;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+.header-scrolled .search-button {
+  color: #2a2a2a;
+  filter: none;
+}
+
+.header-scrolled .dropdown-icon {
+  color: #2a2a2a;
+  filter: none;
+}
+
+/* ============================================
+   LOGO SECTION
+   ============================================ */
+
+.header-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.logo-image {
+  height: 8000px;
+  transition: height 0.5s ease;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  letter-spacing: 4px;
+  margin-top: 2px;
+  color: #b79a72; 
+  text-transform: uppercase;
+  
+}
+
+/* ============================================
+   NAVIGATION MENU
+   ============================================ */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 6px;
+}
+
+.nav-item {
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  text-transform: uppercase;
+  position: relative;
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: 1.6px ;
+  color: #d4b896;
+  white-space: nowrap;
+}
+
+.nav-item:hover {
+  opacity: 0.65;
+}
+
+/* Elegant underline on hover */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   DROPDOWN MENUS - Overlay Hero Section
+   ============================================ */
+
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-link {
+  cursor: pointer;
+}
+
+.dropdown-icon {
+  width: 10px;
+  height: 6px;
+  transition: 
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
+  margin-left: 2px;
+}
+
+.nav-dropdown:hover .dropdown-icon {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* CRITICAL: Dropdown overlays hero image, does NOT create space */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  min-width: 200px;
+  padding: 14px 0;
+  border-radius: 0;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1001;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 26px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #3a3a3a;
+  text-decoration: none;
+  text-transform: uppercase;
+  background-color: #ffffff;
+  transition: 
+    background-color 0.2s ease,
+    padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.2s ease,
+    border-left-color 0.2s ease;
+  border-left: 2px solid transparent;
+}
+
+.dropdown-menu a:hover {
+  background-color: rgba(138, 117, 88, 0.1);
+  padding-left: 30px;
+  color: #8a7558;
+  border-left-color: #8a7558;
+}
+
+/* ============================================
+   SEARCH BUTTON
+   ============================================ */
+
+.search-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  margin-left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-button:hover {
+  opacity: 0.65;
+  transform: scale(1.08);
+}
+
+.search-button:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .header-container {
+    padding: 0 40px;
+  }
+  
+  .header-initial .header-nav,
+  .header-hovered .header-nav {
+    gap: 24px;
+  }
+  
+  .header-scrolled .header-nav {
+    gap: 20px;
+  }
+  
+  .nav-item {
+    font-size: 9.5px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 24px;
+  }
+  
+  .header-initial .logo-image {
+    height: 38px;
+  }
+  
+  .header-hovered .logo-image {
+    height: 40px;
+  }
+  
+  .header-scrolled .logo-image {
+    height: 34px;
+  }
+  
+  .header-nav {
+    flex-wrap: wrap;
+    gap: 16px !important;
+  }
+  
+  .nav-item {
+    font-size: 9px !important;
+  }
+  
+  .dropdown-menu {
+    min-width: 160px;
+  }
+  
+  .dropdown-menu a {
+    font-size: 10px;
+    padding: 8px 20px;
+  }
+}
